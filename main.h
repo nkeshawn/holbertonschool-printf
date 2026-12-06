@@ -9,6 +9,6 @@
 int _printchar(va_list list);
 int _printstring(va_list list);
 int _printf(const char *format, ...);
-int _printnum(va_list list, int base, char uppercase, int sign)
+int _printnum(va_list list, int base, char uppercase, int sign);
 
 #endif
