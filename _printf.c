@@ -82,6 +82,15 @@ int _printf(const char *format, ...)
 
 		else
 		{
+			if (format[counter + 1] == '\0')
+			{
+				write(1, "%", 1);
+				length++;
+				counter++;
+				va_end(list);
+				return (-1);
+			}
+
 			switch (format[counter + 1])
 			{
 				case 'c':
