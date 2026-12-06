@@ -17,6 +17,10 @@ int counter;
 va_list list;
 char c;
 char *s;
+int n;
+unsigned int integer;
+int index;
+char digits[11];
 
 length = 0;
 counter = 0;
@@ -65,6 +69,126 @@ while (format[counter] != '\0')
             write(1, "%", 1);
             length++;
             counter+= 2;
+        }
+
+        else if (format[counter + 1] == 'd' || format[counter + 1] == 'i')
+        {
+            n = va_arg(list, int);
+            index = 0;
+
+            if (n < 0)
+            {
+                write(1, "-", 1);
+                length++;
+                integer = 0u - (unsigned int)n;
+            }
+            else
+                integer = (unsigned int) n;
+
+            while (integer > 0)
+            {
+                digits[index] = (integer % 10) + '0';
+                integer = integer / 10;
+                index++;
+            }
+
+            while (index > 0)
+            {
+                index--;
+                write(1, &digits[index], 1);
+                length++;
+            }
+            counter += 2;
+        }
+
+        else if (format[counter + 1] == 'u')
+        {
+            integer = va_arg(list, unsigned int);
+            index = 0;
+            
+            while (integer > 0)
+            {
+            digits[index] = (integer % 10) + '0';
+            integer = integer / 10;
+            index++;
+            }
+
+            while (index > 0)
+            {
+                index--;
+                write(1, &digits[index], 1);
+                length++;
+            }
+            counter += 2;
+        }
+
+        else if (format[counter + 1] == 'o')
+        {
+            integer = va_arg(list, unsigned int);
+            index = 0;
+            
+            while (integer > 0)
+            {
+            digits[index] = (integer % 8) + '0';
+            integer = integer / 8;
+            index++;
+            }
+
+            while (index > 0)
+            {
+                index--;
+                write(1, &digits[index], 1);
+                length++;
+            }
+            counter += 2;
+        }
+
+        else if (format[counter + 1] == 'x')
+        {
+            integer = va_arg(list, unsigned int);
+            index = 0;
+            
+            while (integer > 0)
+            {
+                if (integer % 16 < 10)
+                    digits[index] = (integer % 16) + '0';
+                else
+                    digits[index] = (integer % 16) - 10 + 'a';
+            integer = integer / 16;
+            index++;
+            }
+
+            while (index > 0)
+            {
+                index--;
+                write(1, &digits[index], 1);
+                length++;
+            }
+            counter += 2;
+        }
+
+        else if (format[counter + 1] == 'X')
+        {
+            integer = va_arg(list, unsigned int);
+            index = 0;
+            
+            while (integer > 0)
+            {
+                if (integer % 16 < 10)
+                    digits[index] = (integer % 16) + '0';
+                else
+                    digits[index] = (integer % 16) - 10 + 'A';
+            integer = integer / 16;
+            index++;
+            }
+
+            while (index > 0)
+            {
+                index--;
+                write(1, &digits[index], 1);
+                length++;
+            }
+            counter += 2;
         }
 
         else 
