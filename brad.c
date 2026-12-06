@@ -1,4 +1,4 @@
-#include "main.h)
+#include "main.h"
 /**
  *
  *
@@ -23,7 +23,6 @@ int _printf(const char *format, ...)
 				{
 					switch (specifier)
 						{
-							default
 						case 's':
 							str = va_arg(args, char *);
 							while (*str != '\0')
@@ -44,7 +43,14 @@ int _printf(const char *format, ...)
 							write(1, &percent, 1);
 							break;
 							i++;
+						case 'd':
+
+						break;
+						case 'i':
+
+						break;
 							default:
+							i++;
 							break;
 						}
 					format += 2;
