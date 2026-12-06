@@ -6,6 +6,8 @@
 #include <stdio.h>
 #include <unistd.h>
 
+int _printchar(va_list list);
+int _printstring(va_list list);
 int _printf(const char *format, ...);
 
 #endif
