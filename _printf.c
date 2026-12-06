@@ -87,8 +87,6 @@ int _printf(const char *format, ...)
 				write(1, "%", 1);
 				length++;
 				counter++;
-				va_end(list);
-				return (-1);
 			}
 
 			switch (format[counter + 1])
