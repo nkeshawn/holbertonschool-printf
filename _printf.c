@@ -48,6 +48,59 @@ int _printstring(va_list list)
 }
 
 /**
+* _printdigits - recursive function to print digits in correct order
+*/
+
+int _printdigits(unsigned int n)
+{
+    char digit;
+    int length;
+
+    length = 0;
+
+    if (n > 9)
+	{
+        length += _printdigits(n / 10);
+	}
+
+    digit = (n % 10) + '0';
+    write(1, &digit, 1);
+    length++;
+
+    return (length);
+}
+
+/**
+* _printnum - function that retrieves and prints numbers
+* @list: tracks access to the extra arguments passed to the function
+*
+* Return: number of integers printed
+*/
+
+int _printnum(va_list list)
+{
+	int n;
+	int length;
+	unsigned int magnitude;
+
+	n = va_arg(list, int);
+	length = 0;
+
+	if (n < 0)
+	{
+		magnitude = 0u - (unsigned int)n;
+		write(1, "-", 1);
+		length++;
+		length += _printdigits(magnitude);
+	} else
+	{
+		length += _printdigits((unsigned int)n);
+	}
+
+	return(length);
+}
+
+/**
 * _printf - function that prints formatted output to terminal
 *
 * @format: pointer to the first character in the string
@@ -105,6 +158,12 @@ int _printf(const char *format, ...)
 				length++;
 				counter += 2;
 				break;
+
+				case 'd':
+				case 'i':
+					length += _printnum(list);
+					counter += 2;
+					break;
 
 				default:
 				write(1, &format[counter], 1);
