@@ -1,0 +1,75 @@
+
+.TH _PRINTF 3 "December 2026" "Holberton School" "_prinf manual"
+
+.SH NAME
+_printf \- produce formatted output
+
+.SH SYNOPSIS
+.B #include "main.h"
+.PP
+.B int _printf(const char *format, ...);
+
+.SH DESCRIPTION
+The
+.B _printf
+function produces output according to a format.
+
+The function supports a limited set of conversion specifiers.
+
+.SH CONVERSION SPECIFIERS
+.TP
+.B %c
+Prints a single character.
+.TP
+.B %s
+Prints a string of characters.
+.TP
+.B %%
+Prints a percent sign.
+.TP
+.B %d
+Prints a decimal (base 10) number.
+.TP
+.B %i
+Prints an integer in base 10.
+.TP
+.B %u
+Prints an unsigned decimal (base 10) number.
+.TP
+.B %o
+Prints a number in octal (base 8).
+.B %x
+Prints a number in hexidecimal (base 16) in lowercase.
+.TP
+.B %X
+Prints a number in hexidecimal (base 16) in uppercase.
+
+.SH PARAMETERS
+.TP
+.B format
+A string containing characters and conversion specifiers.
+.TP
+.B ...
+Variadic arguments to be formatted and printed.
+
+.SH RETURN VALUE
+Returns the number of characters printed, excluding the
+terminating null byte.
+Returns -1 if an output error occurs.
+
+.SH EXAMPLES
+.TP
+.B Print a string:
+_printf("Hello %s", "World");
+.RS
+Output: "Hello World"
+.RE
+
+.B Print a number:
+_printf("Number: %d", 42);
+.RS
+Output: "Number: 42"
+.RE
+
+.SH SEE ALSO
+.BR printf (3), write (2)
