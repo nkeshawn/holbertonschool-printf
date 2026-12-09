@@ -8,14 +8,44 @@
 * Return: number of characters printed
 */
 
-int _printchar(va_list list)
+int _printchar(va_list list, int repeat)
 {
 	char c;
-
 	c = va_arg(list, int);
-	write(1, &c, 1);
 
+	while (repeat > 0)
+	{
+		write(1, &c, 1);
+		repeat--;
+	}
 	return (1);
+}
+
+/**
+* _printchar - function that retrieves and prints a character repeatedly
+*
+* @list: tracks access to the extra arguments passed to the function
+* @c: character to be printed;
+*
+* Return: number of characters printed
+*/
+
+int _printRepeat(va_list list, char c)
+{
+	int length;
+	int counter;
+
+	length = va_arg(list, int);
+	counter = 0;
+
+	while (length > counter)
+	{
+		write(1, &c, 1);
+		counter++;
+	}
+	write(1, "\n", 1);
+
+	return (length);
 }
 
 /**
@@ -26,9 +56,10 @@ int _printchar(va_list list)
 * Return: number of characters printed
 */
 
-int _printstring(va_list list)
+int _printstring(va_list list, int repeat)
 {
 	char *s;
+	char *start;
 	int length;
 
 	s = va_arg(list, char *);
@@ -37,11 +68,20 @@ int _printstring(va_list list)
 	if (s == NULL)
 	s = "(null)";
 
-	while (*s != '\0')
+	start = s;
+
+	while (repeat > 0)
 	{
-		write(1, s, 1);
-		s++;
-		length++;
+		s = start;
+
+		while (*s != '\0')
+		{
+			write(1, s, 1);
+			s++;
+			length++;
+		}
+
+		repeat--;
 	}
 
 	return (length);
@@ -58,9 +98,9 @@ int _printstring(va_list list)
 * Return: number of integers printed
 */
 
-int _printnum(va_list list, int base, char uppercase, int sign)
+int _printnum(va_list list, int base, char uppercase, int sign, int repeat)
 {
-	int n, index, length;
+	int n, index, length, number;
 	unsigned int integer, remainder;
 	char digits[sizeof(unsigned int) * 8];
 
@@ -106,13 +146,21 @@ int _printnum(va_list list, int base, char uppercase, int sign)
 		}
 		integer = integer / base;
 		index++;
+		number = index;
 	}
 
-	while (index > 0)
+	while (repeat > 0)
 	{
-		index--;
-		write(1, &digits[index], 1);
-		length++;
+		index = number;
+
+		while (index > 0)
+		{
+			index--;
+			write(1, &digits[index], 1);
+			length++;
+		}
+
+		repeat--;
 	}
 
 	return (length);
@@ -133,9 +181,11 @@ int _printf(const char *format, ...)
 	va_list list;
 	int counter;
 	int length;
+	int a;
 
 	counter = 0;
 	length = 0;
+	a = 0;
 
 	if (format == NULL)
 	return (-1);
@@ -162,12 +212,12 @@ int _printf(const char *format, ...)
 			switch (format[counter + 1])
 			{
 				case 'c':
-				length += _printchar (list);
+				length += _printchar (list, 1);
 				counter += 2;
 				break;
 
 				case 's':
-				length += _printstring(list);
+				length += _printstring(list, 1);
 				counter += 2;
 				break;
 
@@ -179,29 +229,55 @@ int _printf(const char *format, ...)
 
 				case 'd':
 				case 'i':
-				length += _printnum(list, 10, 'a', 0);
+				length += _printnum(list, 10, 'a', 0, 1);
 				counter += 2;
 				break;
 
 				case 'u':
-				length += _printnum(list, 10, 'a', 1);
+				length += _printnum(list, 10, 'a', 1, 1);
 				counter += 2;
 				break;
 
 
 				case 'o':
-				length += _printnum(list, 8, 'a', 1);
+				length += _printnum(list, 8, 'a', 1, 1);
 				counter += 2;
 				break;
 
 				case 'x':
-				length += _printnum(list, 16, 'a', 1);
+				length += _printnum(list, 16, 'a', 1, 1);
 				counter += 2;
 				break;
 
 				case 'X':
-				length += _printnum(list, 16, 'A', 1);
+				length += _printnum(list, 16, 'A', 1, 1);
 				counter += 2;
+				break;
+
+				case 'R':
+				if (format[counter + 2] != '%')
+				{
+					length += _printRepeat(list, format[counter+2]);
+					counter += 3;
+				}
+				if (format[counter + 3] == 'c')
+				{
+					a = va_arg(list, int);
+					length += _printchar(list, a);
+					counter += 4;
+				}
+				if (format[counter + 3] == 's')
+				{
+					a = va_arg(list, int);
+					length += _printstring(list, a);
+					counter += 4;
+				}
+				if (format[counter + 3] == 'i')
+				{
+					a = va_arg(list, int);
+					length += _printnum(list, 10, 'a', 0, a);
+					counter += 4;
+				}
 				break;
 
 				default:
