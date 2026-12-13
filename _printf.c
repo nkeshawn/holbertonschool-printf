@@ -204,6 +204,11 @@ int _printf(const char *format, ...)
 				counter += 2;
 				break;
 
+				case 'b':
+				length += _printnum(list, 2, 'a', 1);
+				counter += 2;
+				break;
+
 				default:
 				write(1, &format[counter], 1);
 				length++;

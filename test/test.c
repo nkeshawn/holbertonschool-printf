@@ -34,5 +34,10 @@ int main(void)
     printf("Len:[%d]\n", len2);
     _printf("Unknown:[%r]\n");
     printf("Unknown:[%r]\n");
+    _printf("Binary: %b\n", 98);
+    _printf("Binary: %b\n", 10);
+    _printf("Binary: %b\n", 255);
+    _printf("Binary: %b\n", 0);
+    _printf("Binary: %b\n", UINT_MAX);
     return (0);
 }
